@@ -37,7 +37,7 @@ Open `products.js` and edit the top section:
 | `TAGLINE` | The short line above your hoodies |
 | `LOGO_IMAGE` | Optional, such as `"images/logo.webp"`. Leave it as `""` to show your name as text. |
 
-Also change the title and description near the top of `index.html`. WhatsApp and Instagram use these for link previews, and they can't read `products.js`. To add a preview image, follow the note next to `og:image`.
+Also change the title and description near the top of `index.html`. WhatsApp and Instagram use these for link previews, and they can't read `products.js`. The preview image, `images/share.jpg`, is ready. It shows the hoodie from the top of the page, so its fabric looks blue there too. Once the site is online, follow the note next to `og:image` to turn it on.
 
 Everything in these files is public. Never put a password, UPI PIN or bank login in them.
 
