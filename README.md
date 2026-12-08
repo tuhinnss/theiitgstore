@@ -78,7 +78,7 @@ The size chart (`SIZE_CHART` in `products.js`) is a **placeholder**. Replace it 
 
 The grey and beige photos are digital previews made from your white mockups. **Compare them with your printer's real fabric colours before selling**, and replace them if they don't match. `COLOUR_NOTE` in `products.js` tells customers that the photos are previews. Set it to `""` once every colour has a real photo.
 
-**Keep your large original designs out of the folder you put online.** Move `designs/` somewhere else first. The website doesn't use it, it's about 200 MB, some hosts won't accept files that big, and anyone could download your print-quality artwork.
+**Keep your large original designs out of the folder you put online.** The website doesn't use `designs/`. It's about 200 MB, some hosts won't accept files that big, and anyone could download your print-quality artwork. `.gitignore` keeps it out of git, so it isn't uploaded to GitHub or to a host that builds from GitHub. If you upload the folder to a host directly, move `designs/` somewhere else first.
 
 Use portrait (4:5) WebP photos, about 1000 × 1250 px and under 150 KB each. [Squoosh](https://squoosh.app) converts photos for free: choose WebP at about 75 quality. Put them in `images/`. File names must match exactly, including capital letters. Give a replacement photo a new file name so customers don't see the old one.
 
@@ -127,7 +127,7 @@ The site works on any static host, but **check that your plan allows a store**. 
 
 **With GitHub (easiest to update):**
 
-1. Create a repository on [GitHub](https://github.com/new) and upload everything in this folder, including `images` and `fonts`. Keep `index.html` at the top level, not inside another folder.
+1. Create a repository on [GitHub](https://github.com/new) and upload everything in this folder except `designs`, including `images` and `fonts`. Keep `index.html` at the top level, not inside another folder.
 2. In [Vercel](https://vercel.com/new), import the repository.
 3. Set **Framework Preset** to **Other**. Leave the build command and output directory empty.
 4. Select **Deploy**. Vercel updates the site whenever you change a file on GitHub.
