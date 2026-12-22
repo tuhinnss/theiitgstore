@@ -6,9 +6,9 @@
 
   <!-- Holding page until the drop. The full store is in store.html: to open it,
        rename store.html back to index.html and delete this file. -->
-  <title>hood: drop coming soon</title>
+  <title>thehoodieguys: drop coming soon</title>
   <meta name="description" content="Made-to-order hoodies. The first drop is coming soon.">
-  <meta property="og:title" content="hood: drop coming soon">
+  <meta property="og:title" content="thehoodieguys: drop coming soon">
   <meta property="og:description" content="Made-to-order hoodies. The first drop is coming soon.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#000000">
@@ -47,10 +47,8 @@
       min-height: 100vh; min-height: 100svh;
       display: flex; flex-direction: column; align-items: center;
     }
-    .brand {
-      margin: 0; padding: 24px 16px 0;
-      font-size: 1rem; font-weight: 700; letter-spacing: .3em; text-transform: lowercase;
-    }
+    .brand { margin: 0; padding: 24px 16px 0; line-height: 0; }
+    .brand img { display: block; width: min(260px, 62vw); height: auto; }
     /* The photo takes whatever height is left, so everything fits on one screen */
     .art {
       flex: 1 1 0; min-height: 220px; width: 100%;
@@ -96,7 +94,7 @@
 </head>
 <body>
   <main>
-    <h1 class="brand">hood</h1>
+    <h1 class="brand"><img src="images/logo.webp" alt="thehoodieguys" width="1079" height="295"></h1>
     <div class="art">
       <img src="images/hero-knight.webp" alt="Back of the Knight hoodie in blue light, with a knight under a tree with red flowers">
     </div>

@@ -4,7 +4,7 @@
    its placeholder value, a yellow "Setup needed" bar shows on the site.
    ========================================================================== */
 
-const BRAND_NAME = "hood";
+const BRAND_NAME = "thehoodieguys";
 const UPI_ID = "tuhintuhin4800-2@okhdfcbank";
 const PAYEE_NAME = "[NAME SHOWN IN UPI APP]";
 const WHATSAPP_NUMBER = "917550883561"; // country code + number, digits only
