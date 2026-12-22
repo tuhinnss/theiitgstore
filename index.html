@@ -4,118 +4,124 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-  <!-- Edit these by hand. WhatsApp and Instagram link previews don't run
-       JavaScript, so they can't read products.js. Once the site is live, set
-       og:image to a full https:// address. A JPG works in the most apps. -->
-  <title>hood: made-to-order hoodies</title>
-  <meta name="description" content="Hoodies made to order. Order online and pay with any UPI app.">
-  <meta property="og:title" content="hood: made-to-order hoodies">
-  <meta property="og:description" content="Hoodies made to order. Order online and pay with any UPI app.">
+  <!-- Holding page until the drop. The full store is in store.html: to open it,
+       rename store.html back to index.html and delete this file. -->
+  <title>hood: drop coming soon</title>
+  <meta name="description" content="Made-to-order hoodies. The first drop is coming soon.">
+  <meta property="og:title" content="hood: drop coming soon">
+  <meta property="og:description" content="Made-to-order hoodies. The first drop is coming soon.">
   <meta property="og:type" content="website">
-  <!-- images/share.jpg is ready. Once the site is live, put its address in
-       place of your-site.vercel.app and remove the comment marks.
-  <meta property="og:image" content="https://your-site.vercel.app/images/share.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  -->
-
   <meta name="theme-color" content="#000000">
-  <!-- Stops phones turning order numbers and amounts into call links -->
   <meta name="format-detection" content="telephone=no">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M7 25C5 11 9 5 16 5s11 6 9 20c-3 2-15 2-18 0Z' fill='%238DC7E5'/%3E%3Cellipse cx='16' cy='15' rx='5' ry='6' fill='%23000'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/sometype-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script src="products.js" defer></script>
-  <script src="app.js" defer></script>
+  <style>
+    @font-face {
+      font-family: "Unbounded";
+      src: url("fonts/unbounded.woff2") format("woff2");
+      font-weight: 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Sometype Mono";
+      src: url("fonts/sometype-mono.woff2") format("woff2");
+      font-weight: 400 700;
+      font-display: swap;
+    }
+    :root {
+      --page: #fffaee;
+      --ice: #8dc7e5;
+      --word: "Unbounded", "Arial Black", Impact, sans-serif;
+      --mono: "Sometype Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, "Roboto Mono", monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100svh;
+      background: #000; color: var(--page); font-family: var(--mono);
+      overflow-x: hidden;
+    }
+    main {
+      position: relative; overflow: hidden;
+      min-height: 100vh; min-height: 100svh;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .brand {
+      margin: 0; padding: 24px 16px 0;
+      font-size: 1rem; font-weight: 700; letter-spacing: .3em; text-transform: lowercase;
+    }
+    /* The photo takes whatever height is left, so everything fits on one screen */
+    .art {
+      flex: 1 1 0; min-height: 220px; width: 100%;
+      display: flex; justify-content: center;
+      padding: 12px 0 0;
+    }
+    .art img {
+      display: block; height: 100%; max-height: 125vw; width: auto; max-width: none;
+      animation: lights-on 1.4s ease-out;
+    }
+    @keyframes lights-on { from { filter: brightness(.15); } }
+    /* Sized by the script below to 105% of the screen, so both ends are cropped.
+       Never add a transition here: the script measures the text. */
+    .word {
+      margin: -0.18em 0 0; width: 100%;
+      display: flex; justify-content: center;
+      font-family: var(--word); font-weight: 900; font-size: 30vw;
+      line-height: .9; text-transform: uppercase; white-space: nowrap;
+      position: relative; z-index: 1;
+    }
+    .word span { display: block; }
+    .note {
+      margin: 18px 0 0; padding: 0 16px;
+      font-size: 1.125rem; font-weight: 700; letter-spacing: .12em; text-transform: lowercase;
+      text-align: center;
+    }
+    .sub {
+      margin: 10px 0 0; padding: 0 16px; max-width: 34ch;
+      font-size: 1rem; line-height: 1.5; text-align: center; opacity: .8;
+    }
+    .wa {
+      display: inline-flex; align-items: center; min-height: 48px;
+      margin: 20px 0 32px; padding: 0 22px;
+      border: 1.5px solid var(--page); border-radius: 999px;
+      color: var(--page); text-decoration: none; font-weight: 700;
+    }
+    .wa:hover { background: var(--page); color: #000; }
+    :focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      .art img { animation: none; }
+    }
+  </style>
 </head>
 <body>
-  <a class="skip" href="#collection">Skip to hoodies</a>
-  <p class="setup" id="setup" hidden></p>
-
-  <header class="top" id="top">
-    <button type="button" class="icon" id="menu-btn" aria-label="Menu" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 5h22M1 12h22M1 19h22"/></svg>
-    </button>
-    <form class="search" id="search" role="search">
-      <input id="search-input" type="search" placeholder="Search" aria-label="Search hoodies" autocomplete="off" enterkeyhint="search" maxlength="60">
-      <button aria-label="Search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21"/></svg>
-      </button>
-    </form>
-    <button type="button" class="icon" id="cart-btn" aria-label="Cart (0)" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v13H4ZM8 11V7a4 4 0 0 1 8 0v4"/></svg>
-      <span class="count" id="cart-count" aria-hidden="true" hidden></span>
-    </button>
-  </header>
-
-  <div class="hero" id="hero">
-    <picture id="hero-art"></picture>
-    <p class="word" id="word" aria-hidden="true"><span></span><i></i></p>
-    <nav class="pill" aria-label="Main">
-      <h1 class="brand" id="brand"></h1>
-      <a href="#collection">Shop</a>
-      <a href="#contact-us">Contact</a>
-    </nav>
-  </div>
-
   <main>
-    <section id="collection" tabindex="-1" aria-labelledby="collection-title">
-      <div class="heading">
-        <h2 id="collection-title">Out now</h2>
-        <p id="tagline"></p>
-      </div>
-      <div class="filter" id="filter" hidden>
-        <p id="filter-text" role="status"></p>
-        <button type="button" class="link" id="filter-clear">Show all hoodies</button>
-      </div>
-      <div class="grid" id="grid"></div>
-      <p class="cta" id="cta" hidden></p>
-      <noscript><p class="nojs">Turn on JavaScript in your browser to see the hoodies and place an order.</p></noscript>
-    </section>
+    <h1 class="brand">hood</h1>
+    <div class="art">
+      <img src="images/hero-knight.webp" alt="Back of the Knight hoodie in blue light, with a knight under a tree with red flowers">
+    </div>
+    <p class="word" id="word" aria-hidden="true"><span>Drop</span></p>
+    <p class="note">Drop coming soon</p>
+    <p class="sub">Made-to-order hoodies. Message us to hear when it opens.</p>
+    <a class="wa" href="https://wa.me/917550883561" target="_blank" rel="noopener">Message us on WhatsApp</a>
   </main>
-
-  <footer class="foot" id="contact-us" tabindex="-1">
-    <div class="foot-in">
-      <h2>Contact</h2>
-      <ul class="links" id="contact"></ul>
-    </div>
-  </footer>
-
-  <dialog class="menu" id="menu" aria-label="Menu">
-    <button type="button" class="icon" id="menu-close" aria-label="Close menu">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <ul>
-      <li><a href="#collection">Shop</a></li>
-      <li><a href="#contact-us">Contact</a></li>
-      <li><a id="menu-wa" target="_blank" rel="noopener">WhatsApp</a></li>
-    </ul>
-  </dialog>
-
-  <!-- Shown when an order was started but not confirmed -->
-  <div class="resume" id="resume" hidden>
-    <p id="resume-text"></p>
-    <button type="button" class="btn" id="resume-btn">Finish order</button>
-  </div>
-
-  <dialog class="sheet" id="sheet" aria-labelledby="view-title">
-    <div class="sheet-in">
-      <div class="sheet-bar">
-        <button type="button" class="icon" id="back" aria-label="Back" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        </button>
-        <ol class="cord" id="cord" hidden>
-          <li>Details</li><li>Pay</li><li>Confirm</li>
-        </ol>
-        <button type="button" class="icon" id="close" aria-label="Close">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-      </div>
-      <div class="sheet-body" id="view"></div>
-      <p class="sr" id="live" role="status"></p>
-    </div>
-  </dialog>
+  <script>
+    // Make the word 5% wider than the screen, so both ends are cropped. On short,
+    // wide screens it's capped by height instead, so the hoodie stays big.
+    (function () {
+      var word = document.getElementById("word");
+      var span = word.firstElementChild;
+      function fit() {
+        word.style.fontSize = "100px";
+        var w = span.getBoundingClientRect().width;
+        if (!w) return;
+        var byWidth = 100 * document.documentElement.clientWidth * 1.05 / w;
+        word.style.fontSize = Math.min(byWidth, window.innerHeight * 0.42) + "px";
+      }
+      fit();
+      window.addEventListener("resize", fit);
+      if (document.fonts) document.fonts.ready.then(fit);
+    })();
+  </script>
 </body>
 </html>

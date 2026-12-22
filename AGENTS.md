@@ -11,7 +11,8 @@ It's plain HTML, CSS and JavaScript, with no framework, build step, package mana
 | File | What it's for |
 | --- | --- |
 | `products.js` | Settings, page look, size chart and products. **The only file the owner needs for day-to-day changes.** |
-| `index.html` | Page structure, link preview tags, and the menu and checkout dialogs |
+| `index.html` | Temporary "drop coming soon" page, self-contained (own styles and script) |
+| `store.html` | The store's page structure, link preview tags, and the menu and checkout dialogs. Set aside until the drop; it becomes `index.html` again when the store opens. |
 | `styles.css` | All styles. Colours and fonts are set in `:root`. |
 | `app.js` | Storefront first, then the product view and checkout |
 | `apps-script.gs` | Runs in the owner's Google Sheet. The website doesn't load it. |

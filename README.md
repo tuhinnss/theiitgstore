@@ -5,7 +5,8 @@ A one-page store that takes UPI payments directly and saves orders to a Google S
 | File | What it's for |
 | --- | --- |
 | `products.js` | **Your settings, products and sizes** |
-| `index.html` | Page structure, plus the link preview text |
+| `index.html` | For now, a "drop coming soon" page. It's what visitors see. |
+| `store.html` | The full store, set aside until the drop. To open the store, delete `index.html` and rename `store.html` to `index.html`. |
 | `styles.css` | Colours and layout |
 | `app.js` | Search, cart, product view and checkout |
 | `apps-script.gs` | Goes in your Google Sheet; not used by the website itself |
